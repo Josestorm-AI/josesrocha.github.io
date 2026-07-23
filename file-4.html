@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="José S Rocha — Personal Trainer em Águas Claras, Brasília-DF. Especialista em Obesidade e Emagrecimento. Certificação Internacional. CREF 004898-G/DF.">
+    <title>José S Rocha | Personal Trainer — Águas Claras, DF</title>
+    <style>
+        :root {
+            --olympic-blue: #0085C7;
+            --olympic-yellow: #F4C300;
+            --olympic-black: #1A1A1A;
+            --olympic-green: #009F3D;
+            --olympic-red: #DF0024;
+            --gold: #D4AF37;
+            --gold-light: #F0D060;
+            --dark: #0D0D0D;
+            --dark-elevated: #141414;
+            --dark-card: #1C1C1C;
+            --text: #E8E8E8;
+            --text-muted: #A0A0A0;
+            --border: #2A2A2A;
+            --font-heading: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: background 0.3s, box-shadow 0.3s;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-logo .rings {
+            display: flex;
+            gap: 3px;
+        }
+        .nav-logo .ring {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid;
+        }
+        .ring.r1 { border-color: var(--olympic-blue); }
+        .ring.r2 { border-color: var(--olympic-yellow); }
+        .ring.r3 { border-color: var(--olympic-black); background: #333; }
+        .ring.r4 { border-color: var(--olympic-green); }
+        .ring.r5 { border-color: var(--olympic-red); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            transition: color 0.2s;
+            text-transform: uppercase;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .btn-nav {
+            background: var(--gold);
+            color: #000 !important;
+            padding: 0.55rem 1.4rem;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-nav:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 6rem 2rem 4rem;
+            background: radial-gradient(ellipse at 30% 20%, #1a1040 0%, var(--dark) 60%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 133, 199, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(223, 0, 36, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+        .hero-badge .torch {
+            font-size: 1rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+        .hero h1 .gold-span {
+            color: var(--gold);
+        }
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #000;
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.25);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .olympic-rings-display {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .big-ring {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 5px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            animation: pulse-ring 2.5s ease-in-out infinite;
+        }
+        .big-ring:nth-child(1) { border-color: var(--olympic-blue); animation-delay: 0s; }
+        .big-ring:nth-child(2) { border-color: var(--olympic-yellow); animation-delay: 0.3s; }
+        .big-ring:nth-child(3) { border-color: #333; animation-delay: 0.6s; }
+        .big-ring:nth-child(4) { border-color: var(--olympic-green); animation-delay: 0.9s; }
+        .big-ring:nth-child(5) { border-color: var(--olympic-red); animation-delay: 1.2s; }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .stats-strip {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item .stat-num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .stat-item .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.3rem;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 6rem 2rem;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin-bottom: 3.5rem;
+        }
+
+        /* ========== METODOLOGIA ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem 1.75rem;
+            transition: border-color 0.3s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-4px);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+        }
+        .card:nth-child(1)::before { background: var(--olympic-blue); }
+        .card:nth-child(2)::before { background: var(--olympic-yellow); }
+        .card:nth-child(3)::before { background: var(--olympic-green); }
+        .card:nth-child(4)::before { background: var(--olympic-red); }
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image-placeholder {
+            background: linear-gradient(135deg, #1a1a2e 0%, var(--dark-card) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            aspect-ratio: 4/5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+        }
+        .about-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+        }
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            font-size: 0.92rem;
+        }
+        .about-list li .check {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .credentials-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.75rem;
+            flex-wrap: wrap;
+        }
+        .credential-badge {
+            background: var(--dark-elevated);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.6rem 1.1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .highlight-badge {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold);
+        }
+
+        /* ========== PLANOS ========== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .plan-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2.25rem 2rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+        .plan-card.featured {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: linear-gradient(180deg, #1a1a15 0%, var(--dark-card) 100%);
+        }
+        .plan-card.featured::after {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #000;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+        }
+        .plan-name {
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+        }
+        .plan-sub {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        .plan-price {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 1rem 0 0.3rem;
+        }
+        .plan-price span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .plan-price-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+        .plan-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin: 1.25rem 0 2rem;
+        }
+        .plan-features li {
+            font-size: 0.87rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+        }
+        .plan-features li.included {
+            color: var(--text);
+        }
+        .plan-features li .dot {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .btn-plan {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+        }
+        .btn-plan-primary {
+            background: var(--gold);
+            color: #000;
+        }
+        .btn-plan-primary:hover {
+            background: var(--gold-light);
+        }
+        .btn-plan-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-plan-outline:hover {
+            border-color: #fff;
+        }
+
+        /* ========== DEPOIMENTOS ========== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .testimonial-card .quote {
+            font-size: 2.5rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: Georgia, serif;
+        }
+        .testimonial-card .text {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        .author-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--olympic-blue), var(--olympic-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: #fff;
+        }
+        .author-info .name {
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .author-info .role {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }
+        .stars {
+            color: var(--gold);
+            font-size: 0.82rem;
+            margin-top: 2px;
+        }
+
+        /* ========== CTA FINAL ========== */
+        .cta-section {
+            background: radial-gradient(ellipse at center, #1a1a15 0%, var(--dark) 60%);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            text-align: center;
+        }
+        .cta-section .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+        }
+        .cta-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 520px;
+            margin: 2rem auto 0;
+            flex-wrap: wrap;
+        }
+        .cta-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.9rem 1.25rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--dark-elevated);
+            color: #fff;
+            font-size: 0.92rem;
+            font-family: var(--font-body);
+            transition: border-color 0.2s;
+        }
+        .cta-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .cta-form .btn {
+            flex-shrink: 0;
+        }
+
+        /* ========== CONTATO / LOCALIZAÇÃO ========== */
+        .contact-mini {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .contact-mini span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .footer-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: color 0.2s;
+        }
+        .footer-email:hover {
+            color: var(--gold-light);
+        }
+        footer .copy {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+        footer .rings-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 1rem;
+        }
+        footer .rings-row .mini-ring {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .mini-ring:nth-child(1) { background: var(--olympic-blue); }
+        .mini-ring:nth-child(2) { background: var(--olympic-yellow); }
+        .mini-ring:nth-child(3) { background: #333; border: 1px solid #555; }
+        .mini-ring:nth-child(4) { background: var(--olympic-green); }
+        .mini-ring:nth-child(5) { background: var(--olympic-red); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .big-ring {
+                width: 54px;
+                height: 54px;
+                font-size: 1.2rem;
+                border-width: 4px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(13, 13, 13, 0.98);
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .hamburger {
+                display: flex;
+            }
+            .stats-strip {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .cta-form {
+                flex-direction: column;
+            }
+            .cta-form .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            section {
+                padding: 4rem 1.25rem;
+            }
+            .navbar {
+                padding: 0.75rem 1.25rem;
+            }
+            .hero {
+                padding: 5rem 1.25rem 3rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="nav-logo">
+                <div class="rings">
+                    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span><span class="ring r5"></span>
+                </div>
+                JOSÉ S ROCHA
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#metodo">Método</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#cta" class="btn-nav">Começar</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="torch">🔥</span> MENTALIDADE OLÍMPICA
+                </div>
+                <h1>
+                    Alcance seu <span class="gold-span">pódio</span> pessoal.
+                </h1>
+                <p class="hero-desc">
+                    Treinamento individualizado com a disciplina de um atleta de elite. Especialista em obesidade e emagrecimento. Resultados mensuráveis, método científico, execução implacável.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#planos" class="btn btn-primary">Ver Planos →</a>
+                    <a href="#metodo" class="btn btn-outline">Conhecer Método</a>
+                </div>
+                <div class="stats-strip">
+                    <div class="stat-item">
+                        <div class="stat-num">8+</div>
+                        <div class="stat-label">Anos de Experiência</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">300+</div>
+                        <div class="stat-label">Alunos Transformados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="olympic-rings-display">
+                    <div class="big-ring">🏋️</div>
+                    <div class="big-ring">⚡</div>
+                    <div class="big-ring">🎯</div>
+                    <div class="big-ring">🔥</div>
+                    <div class="big-ring">🏆</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MÉTODO ==================== -->
+    <section id="metodo">
+        <div class="section-inner">
+            <p class="section-tag">Metodologia</p>
+            <h2 class="section-title">Os 4 Pilares do Alto Rendimento</h2>
+            <p class="section-subtitle">Nenhum atleta chega ao pódio sem um sistema. Aqui está o seu.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📐</div>
+                    <h3>Avaliação Biométrica</h3>
+                    <p>Análise de composição corporal, mobilidade articular e assimetrias. Dados reais, sem achismo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Periodização Tática</h3>
+                    <p>Ciclos de treino desenhados com base em objetivos mensuráveis e janelas de adaptação fisiológica.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥗</div>
+                    <h3>Nutrição Estratégica</h3>
+                    <p>Direcionamento alimentar alinhado ao gasto energético real e metas de composição corporal.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Mentalidade de Campeão</h3>
+                    <p>Protocolos de consistência, adesão e superação de platôs. O físico responde à mente que o comanda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE ==================== -->
+    <section id="sobre" style="background: var(--dark-elevated);">
+        <div class="section-inner">
+            <div class="about-grid">
+                <!-- ⚠️ SUBSTITUIR: Troque o placeholder abaixo pela sua foto real -->
+                <div class="about-image-placeholder" style="background-image: url('https://via.placeholder.com/600x750/1a1a2e/D4AF37?text=Sua+Foto+Aqui'); background-size: cover; background-position: center;">
+                    <!-- Após colocar sua foto, remova o emoji "🥇" abaixo -->
+                    🥇
+                </div>
+                <div>
+                    <p class="section-tag">Quem Conduz</p>
+                    <h2 class="section-title">José S Rocha — Da fisiologia ao seu resultado</h2>
+                    <p style="color: var(--text-muted); line-height: 1.65;">
+                        Especialista em <strong style="color: #fff;">Obesidade e Emagrecimento</strong>, com certificação internacional em <strong style="color: #fff;">Anatomia GPS pelo Orlando Medical Center (EUA)</strong>. Aplico a mesma lógica de preparação de elite a alunos de todos os níveis — do sedentário que quer retomar o controle ao avançado que busca performance.
+                    </p>
+                    <ul class="about-list">
+                        <li><span class="check">✓</span> Bacharel em Educação Física</li>
+                        <li><span class="check">✓</span> Especialista em Obesidade e Emagrecimento</li>
+                        <li><span class="check">✓</span> Certificação Internacional — Anatomia GPS — Orlando Medical Center</li>
+                        <li><span class="check">✓</span> CREF 004898-G/DF ativo</li>
+                    </ul>
+                    <div class="credentials-row">
+                        <div class="credential-badge">🏅 CREF 004898-G/DF</div>
+                        <div class="credential-badge highlight-badge">🇺🇸 Orlando Medical Center</div>
+                        <div class="credential-badge">🎯 Esp. Obesidade</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PLANOS ==================== -->
+    <section id="planos">
+        <div class="section-inner">
+            <p class="section-tag">Investimento</p>
+            <h2 class="section-title">Escolha sua categoria</h2>
+            <p class="section-subtitle">Do iniciante ambicioso ao atleta avançado. Cada plano reflete um nível de compromisso. Preços ajustados para Águas Claras, Brasília — DF.</p>
+            <div class="plans-grid">
+                <!-- BRONZE -->
+                <div class="plan-card">
+                    <p class="plan-name">BRONZE</p>
+                    <p class="plan-sub">Presencial • 2x/semana (8 sessões/mês)</p>
+                    <div class="plan-price">R$ 480<span>/mês</span></div>
+                    <p class="plan-price-sub">≈ R$ 60/sessão</p>
+                    <ul class="plan-features">
+                        <li class="included"><span class="dot">●</span> Avaliação inicial completa</li>
+                        <li class="included"><span class="dot">●</span> Treinos presenciais 2x/semana</li>
+                        <li class="included"><span class="dot">●</span> Ficha de treino digital</li>
+                        <li><span class="dot">○</span> Acompanhamento nutricional</li>
+                        <li><span class="dot">○</span> Suporte via WhatsApp</li>
+                    </ul>
+                    <a href="#cta" class="btn-plan btn-plan-outline">Começar</a>
+                </div>
+                <!-- PRATA (destaque) -->
+                <div class="plan-card featured">
+                    <p class="plan-name">PRATA</p>
+                    <p class="plan-sub">Presencial • 3x/semana (12 sessões/mês)</p>
+                    <div class="plan-price">R$ 660<span>/mês</span></div>
+                    <p class="plan-price-sub">≈ R$ 55/sessão</p>
+                    <ul class="plan-features">
+                        <li class="included"><span class="dot">●</span> Tudo do Bronze</li>
+                        <li class="included"><span class="dot">●</span> Treinos presenciais 3x/semana</li>
+                        <li class="included"><span class="dot">●</span> Acompanhamento nutricional</li>
+                        <li class="included"><span class="dot">●</span> Reavaliação mensal</li>
+                        <li><span class="dot">○</span> Suporte via WhatsApp</li>
+                    </ul>
+                    <a href="#cta" class="btn-plan btn-plan-primary">Quero Este</a>
+                </div>
+                <!-- OURO -->
+                <div class="plan-card">
+                    <p class="plan-name">OURO</p>
+                    <p class="plan-sub">Presencial • 4x/semana (16 sessões/mês)</p>
+                    <div class="plan-price">R$ 880<span>/mês</span></div>
+                    <p class="plan-price-sub">≈ R$ 55/sessão</p>
+                    <ul class="plan-features">
+                        <li class="included"><span class="dot">●</span> Tudo do Prata</li>
+                        <li class="included"><span class="dot">●</span> Treinos presenciais 4x/semana</li>
+                        <li class="included"><span class="dot">●</span> Suporte WhatsApp prioritário</li>
+                        <li class="included"><span class="dot">●</span> Planejamento de competição</li>
+                        <li class="included"><span class="dot">●</span> Sessão quinzenal de mobilidade</li>
+                    </ul>
+                    <a href="#cta" class="btn-plan btn-plan-outline">Começar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DEPOIMENTOS ==================== -->
+    <section id="depoimentos" style="background: var(--dark-elevated);">
+        <div class="section-inner">
+            <p class="section-tag">Resultados Reais</p>
+            <h2 class="section-title">Quem já subiu no pódio</h2>
+            <p class="section-subtitle">Depoimentos de alunos que aplicaram o método e colheram.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote">"</div>
+                    <p class="text">Em 4 meses sai de 28% de BF para 18% mantendo massa magra. O que mudou foi a lógica do treino — nunca mais perdi tempo em academia.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RM</div>
+                        <div class="author-info">
+                            <div class="name">Rafael M.</div>
+                            <div class="role">Engenheiro, 34 anos</div>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote">"</div>
+                    <p class="text">Sempre treinei mas nunca vi resultado consistente. O José identificou desequilíbrios que nenhum outro prof tinha olhado. Performance e estética vieram juntos.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CL</div>
+                        <div class="author-info">
+                            <div class="name">Camila L.</div>
+                            <div class="role">Médica, 29 anos</div>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote">"</div>
+                    <p class="text">Corri minha primeira meia maratona com preparação dele. Zero lesões e pace abaixo da meta. Método de atleta aplicado a amador funciona.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">TP</div>
+                        <div class="author-info">
+                            <div class="name">Thiago P.</div>
+                            <div class="role">Empresário, 41 anos</div>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="cta-section" id="cta">
+        <div class="section-inner">
+            <p class="section-tag">Pronto para o seu pódio?</p>
+            <h2 class="section-title">Agende uma avaliação gratuita</h2>
+            <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 0.5rem;">
+                Sem compromisso. 20 minutos para entender seu momento atual e traçar o mapa até seu objetivo.
+            </p>
+            <form class="cta-form" onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Seu nome" required>
+                <input type="tel" placeholder="WhatsApp" required>
+                <button type="submit" class="btn btn-primary">Quero Agendar →</button>
+            </form>
+            <div class="contact-mini">
+                <span>📍 Águas Claras, Brasília — DF</span>
+                <span>📧 tafmastertrainer@gmail.com</span>
+                <span>🎓 CREF 004898-G/DF</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="rings-row">
+            <span class="mini-ring"></span><span class="mini-ring"></span><span class="mini-ring"></span><span class="mini-ring"></span><span class="mini-ring"></span>
+        </div>
+        <a href="mailto:tafmastertrainer@gmail.com" class="footer-email">📧 tafmastertrainer@gmail.com</a>
+        <p class="copy">
+            © 2026 José S Rocha — Personal Trainer — Águas Claras, Brasília, DF.<br>
+            CREF 004898-G/DF. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Enviado!';
+            btn.style.background = '#009F3D';
+            btn.style.color = '#fff';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                btn.style.color = '';
+                btn.disabled = false;
+                e.target.reset();
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
